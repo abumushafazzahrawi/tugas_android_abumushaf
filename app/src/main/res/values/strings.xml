@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">Eatik</string>
+    <string name="abu_mushaf">Abu Mushaf</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <!--    Menu Drawer-->
+    <string name="home">Home</string>
+    <string name="profile">Profile</string>
+    <string name="logout">Logout</string>
+
+    <!--    Bottom Menu-->
+    <string name="favorit">Favorit</string>
+
+<!--    dialog tambah-->
+    <string name="tambah_menu">Tambah Menu</string>
+    <string name="nama">Masukkan Nama</string>
+    <string name="harga">Masukkan Harga</string>
+    <string name="deskripsi">Masukkan Deskripsi</string>
+    <string name="kategori">Masukkan Kategori</string>
+    <string name="status">Masukkan Status</string>
+    <string name="foto">Masukkan Foto</string>
+    <string name="pilih_foto">Pilih Foto</string>
+    <string name="kirim">Kirim</string>
+    <string name="apa_yang_anda_butuhkan">Apa yang anda butuhkan?</string>
+    <string name="makanan">Makanan</string>
+    <string name="minuman">Minuman</string>
+
+<!--    dialog delete-->
+    <string name="apa_kamu_yakin_hapus">Apakah kamu yakin ingin menghapus menu ini?</string>
+    <string name="batal">Batal</string>
+    <string name="hapus">Hapus</string>
+
+<!--    Halaman Logout-->
+    <string name="halaman_logout">Ini adalah halaman logout</string>
+
+</resources>
