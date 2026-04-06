@@ -7,32 +7,32 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.example.eatik.HomeFragment"
+        android:name="com.example.eatik.ui.HomeFragment"
         android:label="Home"
         tools:layout="@layout/fragment_home" />
     <fragment
         android:id="@+id/makananFragment"
-        android:name="com.example.eatik.MakananFragment"
+        android:name="com.example.eatik.ui.MakananFragment"
         android:label="Menu Makanan"
         tools:layout="@layout/fragment_makanan" />
     <fragment
         android:id="@+id/minumanFragment"
-        android:name="com.example.eatik.MinumanFragment"
+        android:name="com.example.eatik.ui.MinumanFragment"
         android:label="Menu Minuman"
         tools:layout="@layout/fragment_minuman" />
     <fragment
         android:id="@+id/profileFragment"
-        android:name="com.example.eatik.ProfileFragment"
+        android:name="com.example.eatik.ui.ProfileFragment"
         android:label="Profile"
         tools:layout="@layout/fragment_profile" />
     <fragment
         android:id="@+id/logoutFragment"
-        android:name="com.example.eatik.LogoutFragment"
+        android:name="com.example.eatik.ui.LogoutFragment"
         android:label="Logout"
         tools:layout="@layout/fragment_logout" />
     <fragment
         android:id="@+id/favoritFragment"
-        android:name="com.example.eatik.FavoritFragment"
+        android:name="com.example.eatik.ui.FavoritFragment"
         android:label="Favorit"
         tools:layout="@layout/fragment_favorit" />
 </navigation>

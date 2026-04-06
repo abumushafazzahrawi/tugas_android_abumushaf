@@ -1,17 +1,15 @@
-package com.example.eatik
+package com.example.eatik.ui
 
+import android.R
 import android.annotation.SuppressLint
 import android.net.Uri
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
@@ -29,7 +27,6 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
-import retrofit2.http.Url
 import java.io.File
 
 class MainActivity : AppCompatActivity() {
@@ -68,12 +65,12 @@ class MainActivity : AppCompatActivity() {
 
 //        SETUP DROPDOWN KATEGORI
         val listKategori = arrayOf("MAKANAN", "MINUMAN")
-        val adapterKategori = ArrayAdapter(this, android.R.layout.simple_list_item_1, listKategori)
+        val adapterKategori = ArrayAdapter(this, R.layout.simple_list_item_1, listKategori)
         dialogview.actvKategori.setAdapter(adapterKategori)
 
 
         val listStatus = arrayOf("HABIS", "TERSEDIA")
-        val adapterStatus = ArrayAdapter(this, android.R.layout.simple_list_item_1, listStatus)
+        val adapterStatus = ArrayAdapter(this, R.layout.simple_list_item_1, listStatus)
         dialogview.actvStatus.setAdapter(adapterStatus)
 
         dialogview.btnPilihFoto.setOnClickListener {
@@ -137,9 +134,13 @@ class MainActivity : AppCompatActivity() {
                                 val createdMenu = response.body()
                                 Toast.makeText(this@MainActivity, "Menu ${createdMenu?.nama} berhasil ditambahkan", Toast.LENGTH_SHORT).show()
                                 dialog.dismiss()
-                                navController.navigate(R.id.homeFragment, null, navOptions {
-                                    popUpTo(R.id.homeFragment) {inclusive = true}
-                                }) //ini akan memicu home setelah si user refresh
+                                navController.navigate(
+                                    com.example.eatik.R.id.homeFragment, null,
+                                    navOptions {
+                                        popUpTo(com.example.eatik.R.id.homeFragment) {
+                                            inclusive = true
+                                        }
+                                    }) //ini akan memicu home setelah si user refresh
 
                             } else {
                                 dialogview.btnKirim.isEnabled = true
@@ -171,7 +172,7 @@ class MainActivity : AppCompatActivity() {
                     Glide.with(this@MainActivity)
                         .load(it)
                         .centerCrop()
-                        .placeholder(R.drawable.ic_progress)
+                        .placeholder(com.example.eatik.R.drawable.ic_progress)
                         .into(binding.ivFoto)
                 }
             }
@@ -194,7 +195,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun setNavController() {
         val navHostFragment = supportFragmentManager
-            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+            .findFragmentById(com.example.eatik.R.id.nav_host_fragment) as NavHostFragment
 
         navController = navHostFragment.navController
     }
@@ -206,9 +207,9 @@ class MainActivity : AppCompatActivity() {
     private fun setupBar() {
         appBarConfiguration = AppBarConfiguration(
             topLevelDestinationIds = setOf(
-                R.id.homeFragment,
-                R.id.profileFragment,
-                R.id.logoutFragment
+                com.example.eatik.R.id.homeFragment,
+                com.example.eatik.R.id.profileFragment,
+                com.example.eatik.R.id.logoutFragment
             ), drawerLayout = binding.drawerLayout
         )
 
@@ -226,11 +227,11 @@ class MainActivity : AppCompatActivity() {
     private fun setupDrawerHeader(url: String) {
         val navigationView = binding.navView
         val headerView = navigationView.getHeaderView(0)
-        val ivProfile = headerView.findViewById<ImageView>(R.id.iv_profile)
+        val ivProfile = headerView.findViewById<ImageView>(com.example.eatik.R.id.iv_profile)
 
         Glide.with(this)
             .load(url)
-            .placeholder(R.drawable.ic_progress)
+            .placeholder(com.example.eatik.R.drawable.ic_progress)
             .circleCrop()
             .into(ivProfile)
     }

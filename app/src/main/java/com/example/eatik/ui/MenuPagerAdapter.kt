@@ -1,9 +1,9 @@
-package com.example.eatik
+package com.example.eatik.ui
 
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
-
+import com.example.eatik.ui.MinumanFragment
 
 class MenuPagerAdapter(fragmentActivity: FragmentActivity) : FragmentStateAdapter(fragmentActivity) {
 

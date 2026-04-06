@@ -1,22 +1,20 @@
-package com.example.eatik
+package com.example.eatik.ui
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.graphics.Color
-import android.text.Layout
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
-import androidx.appcompat.view.menu.ListMenuItemView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.eatik.R
+import com.example.eatik.data.local.entity.EatikEntity
 import com.example.eatik.databinding.DeletemenudialogBinding
 import com.example.eatik.databinding.ItemMenuBinding
 import com.example.eatik.menu.Menu
 
 class MenuAdapter (
-    private var listMenu: List<Menu>,
+    private var listMenu: List<EatikEntity>,
     private val onDeleteClick: (Int) -> Unit
 ) : RecyclerView.Adapter<MenuAdapter.ViewHolder>() {
 
@@ -41,7 +39,7 @@ class MenuAdapter (
         holder.binding.tvKategori.text = menu.kategori
         holder.binding.tvStatus.text = menu.status
 
-        val baseurl = "http://192.168.0.32:8080/uploads/"
+        val baseurl = "http://192.168.0.238:8080/uploads/"
 
         Glide.with(holder.itemView.context)
             .load(baseurl + menu.foto)
@@ -82,8 +80,8 @@ class MenuAdapter (
     override fun getItemCount(): Int = listMenu.size
 
     @SuppressLint("NotifyDataSetChanged")
-    fun updateData(newlist: List<Menu>) {
-        listMenu = newlist
+    fun updateData(newlist: List<EatikEntity>) {
+        this.listMenu = newlist
         notifyDataSetChanged()
 
     }
